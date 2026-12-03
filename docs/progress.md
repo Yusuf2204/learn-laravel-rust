@@ -4,15 +4,15 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 
 ## Ringkasan Progres
 
-- **Modul Selesai:** 1 / 7 (`14%`)
-- **Modul Aktif Berikutnya:** [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md)
+- **Modul Selesai:** 2 / 7 (`29%`)
+- **Modul Aktif Berikutnya:** [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md)
 - **Terakhir Diperbarui:** 2026-12-03
 
 | Modul | Status | Tanggal Selesai | Ringkasan Output |
 | --- | :---: | :---: | --- |
 | [Modul 01 — Pengenalan Struktur & Alur Request](./modules/01-pengenalan-dan-struktur.md) | ✅ Selesai | 2026-12-03 | Route `GET /dashboard`, handler `dashboard::show` + `DashboardSummary` (`serde`), halaman React `Dashboard.tsx`, dan test `tests/dashboard.rs` |
-| [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md) | 🔜 Berikutnya | — | Migration, Model, Relasi & Factory `Category` dan `Expense` |
-| [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | ⬜ Belum | — | CRUD `categories` & `expenses` dengan `Valid<T>` |
+| [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md) | ✅ Selesai | 2026-12-03 | Migration `categories` & `expenses`, model + relasi (`HasMany`/`BelongsTo`) + factory `Category` & `Expense`, dan test relasi `tests/model.rs` |
+| [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | 🔜 Berikutnya | — | CRUD `categories` & `expenses` dengan `Valid<T>` |
 | [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | ⬜ Belum | — | Halaman interaktif Categories & Expenses |
 | [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | ⬜ Belum | — | Fitur `Subscription`, Rust `enum`, filter & pagination |
 | [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | ⬜ Belum | — | Login/Register/Logout & isolasi data via `#[policy]` |
@@ -39,3 +39,22 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
   - Module internal di `src/` didaftarkan lewat `pub mod ...` (bukan ditambahkan ke `Cargo.toml`).
   - Data terstruktur dari Rust ke Inertia React memakai `#[derive(Serialize)]` + `#[serde(rename_all = "camelCase")]` agar cocok dengan `interface Props` di TypeScript.
   - `inertia::render("Dashboard", ...)` memetakan langsung ke `resources/js/pages/Dashboard.tsx`.
+
+### Modul 02 — Database, Migration & Model (✅ 2026-12-03)
+- **File yang dibuat/diubah:**
+  - `database/migrations/2026_12_03_062417_create_categories_table.rs`
+  - `database/migrations/2026_12_03_062433_create_expenses_table.rs`
+  - `src/models/category.rs`
+  - `src/models/expense.rs`
+  - `src/models/mod.rs`
+  - `tests/model.rs`
+- **Verifikasi:**
+  - `laravel migrate:fresh` — Lulus
+  - `cargo fmt --check` — Lulus
+  - `cargo clippy --all-targets` — Lulus (0 warning)
+  - `cargo test` — Lulus (4/4 test hijau, termasuk `category_and_expense_relationships_work`)
+- **Pelajaran Penting:**
+  - Migration bersifat *forward-only* (tanpa `down()`); selama lokal sebelum rilis bisa ubah migration & jalankan `laravel migrate:fresh`.
+  - Di `laravel-rust`, relasi (`#[has_many]`, `#[belongs_to]`) adalah **field di dalam `struct` model**, dan model + factory disatukan dalam satu file.
+  - Relasi tidak pernah lazy-load: harus dimuat eksplisit dengan `.with(...)`, lalu setelah di-load langsung bisa diakses (`loaded_expense.category.name`, `loaded_category.expenses.len()`).
+  - Pada `#[laravel::test]`, parameter `_app: Application` diperlukan agar aplikasi & `.refresh_database()` aktif saat menguji database.
