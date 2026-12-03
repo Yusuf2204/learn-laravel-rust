@@ -20,13 +20,13 @@ Membangun fondasi database untuk fitur pencatatan pengeluaran:
 - **Tipe nominal uang (`amount`):** Diskusikan dengan mentor apakah memakai `i64` (satuan terkecil seperti rupiah bulat/sen) atau `Decimal` sesuai kebutuhan proyek.
 
 ## Langkah Kerja (Step-by-Step)
-- [ ] **Langkah 1:** Periksa contoh bawaan di `database/migrations/0001_01_01_000000_create_users_table.rs` dan `src/models/user.rs`.
-- [ ] **Langkah 2:** Buat migration `create_categories_table` menggunakan `laravel make:migration create_categories_table` dan definisikan kolom-kolomnya.
-- [ ] **Langkah 3:** Buat migration `create_expenses_table` dengan foreign key `category_id` dan index yang relevan (misalnya `spent_at` atau `["category_id", "spent_at"]`).
-- [ ] **Langkah 4:** Jalankan `laravel migrate` dan pastikan tabel terbentuk di PostgreSQL.
-- [ ] **Langkah 5:** Buat `src/models/category.rs` (`Category` + relasi `HasMany<Expense>` + `CategoryFactory`) dan daftarkan di `src/models/mod.rs`.
-- [ ] **Langkah 6:** Buat `src/models/expense.rs` (`Expense` + relasi `BelongsTo<Category>` + `ExpenseFactory`) dan daftarkan di `src/models/mod.rs`.
-- [ ] **Langkah 7:** Tulis 1 test sederhana untuk membuat `Category` dan `Expense` menggunakan factory serta memuat relasi dengan `.with(...)`.
+- [x] **Langkah 1:** Periksa contoh bawaan di `database/migrations/0001_01_01_000000_create_users_table.rs` dan `src/models/user.rs`.
+- [x] **Langkah 2:** Buat migration `create_categories_table` menggunakan `laravel make:migration create_categories_table` dan definisikan kolom-kolomnya.
+- [x] **Langkah 3:** Buat migration `create_expenses_table` dengan foreign key `category_id` dan index yang relevan (misalnya `spent_at` atau `["category_id", "spent_at"]`).
+- [x] **Langkah 4:** Jalankan `laravel migrate` dan pastikan tabel terbentuk di PostgreSQL.
+- [x] **Langkah 5:** Buat `src/models/category.rs` (`Category` + relasi `HasMany<Expense>` + `CategoryFactory`) dan daftarkan di `src/models/mod.rs`.
+- [x] **Langkah 6:** Buat `src/models/expense.rs` (`Expense` + relasi `BelongsTo<Category>` + `ExpenseFactory`) dan daftarkan di `src/models/mod.rs`.
+- [x] **Langkah 7:** Tulis 1 test sederhana untuk membuat `Category` dan `Expense` menggunakan factory serta memuat relasi dengan `.with(...)`.
 
 ## Referensi Dokumentasi Framework
 Baca dari folder docs `laravel-rust`:
@@ -35,10 +35,10 @@ Baca dari folder docs `laravel-rust`:
 - `factories.md`
 
 ## Kriteria Selesai & Verifikasi
-- [ ] `laravel migrate:fresh` berjalan bersih tanpa error.
-- [ ] Model `Category` dan `Expense` beserta relasi dan factory terkompilasi bersih.
-- [ ] `cargo test` lulus (termasuk test pembuatan data via factory + eager loading).
-- [ ] `cargo clippy --all-targets` bersih.
+- [x] `laravel migrate:fresh` berjalan bersih tanpa error.
+- [x] Model `Category` dan `Expense` beserta relasi dan factory terkompilasi bersih.
+- [x] `cargo test` lulus (termasuk test pembuatan data via factory + eager loading).
+- [x] `cargo clippy --all-targets` bersih.
 - [ ] Commit progres ke Git.
 
 ## Refleksi Sebelum Lanjut
