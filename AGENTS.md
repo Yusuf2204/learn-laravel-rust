@@ -2,6 +2,14 @@
 
 This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
 
+## Learning Mode (Wajib Dipatuhi)
+
+This repository is a hands-on learning project (**Subscription & Expense Tracker**) guided by `docs/learning-guide.md` and the `learning-mentor` skill.
+
+- **Default role:** Guide, direct, analyze files, review user code, and analyze architecture/development decisions.
+- **Do NOT write or edit application code** (`src/`, `database/`, `resources/`, `tests/`) on behalf of the user unless the user explicitly says they are blocked and asks you to step in.
+- Always load the `learning-mentor` skill and refer to `docs/learning-guide.md` during feature work, reviews, and learning sessions.
+
 ## Project Layout
 
 - `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
@@ -38,6 +46,7 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 
 Load the relevant skill under `.agents/skills/` when working on these areas:
 
+- `learning-mentor` — Mentor mode: guiding, reviewing user code, analyzing architecture, and tracking progress against `docs/learning-guide.md` without editing application code unless explicitly asked.
 - `writing-laravel-rust-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Rust style.
 - `database-and-models` — Models, typed queries, relationships, forward-only migrations, schema builder, and factories.
 - `validation-and-input` — Typed request bodies (`Valid<T>`), query structs (`Query<T>`), authorization hooks, and custom rules.

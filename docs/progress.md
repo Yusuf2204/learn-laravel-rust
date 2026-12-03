@@ -1,0 +1,41 @@
+# Progress Belajar — Laravel for Rust (Subscription & Expense Tracker)
+
+Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan catatan pelajaran penting selama belajar Laravel for Rust.
+
+## Ringkasan Progres
+
+- **Modul Selesai:** 1 / 7 (`14%`)
+- **Modul Aktif Berikutnya:** [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md)
+- **Terakhir Diperbarui:** 2026-12-03
+
+| Modul | Status | Tanggal Selesai | Ringkasan Output |
+| --- | :---: | :---: | --- |
+| [Modul 01 — Pengenalan Struktur & Alur Request](./modules/01-pengenalan-dan-struktur.md) | ✅ Selesai | 2026-12-03 | Route `GET /dashboard`, handler `dashboard::show` + `DashboardSummary` (`serde`), halaman React `Dashboard.tsx`, dan test `tests/dashboard.rs` |
+| [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md) | 🔜 Berikutnya | — | Migration, Model, Relasi & Factory `Category` dan `Expense` |
+| [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | ⬜ Belum | — | CRUD `categories` & `expenses` dengan `Valid<T>` |
+| [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | ⬜ Belum | — | Halaman interaktif Categories & Expenses |
+| [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | ⬜ Belum | — | Fitur `Subscription`, Rust `enum`, filter & pagination |
+| [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | ⬜ Belum | — | Login/Register/Logout & isolasi data via `#[policy]` |
+| [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | ⬜ Belum | — | Reminder jatuh tempo otomatis & export CSV |
+
+---
+
+## Log & Catatan per Modul
+
+### Modul 01 — Pengenalan Struktur & Alur Request (✅ 2026-12-03)
+- **File yang dibuat/diubah:**
+  - `src/http/handlers/dashboard.rs`
+  - `src/http/handlers/mod.rs`
+  - `src/routes/web.rs`
+  - `resources/js/pages/Dashboard.tsx`
+  - `tests/dashboard.rs`
+- **Verifikasi:**
+  - `npm run types:check` — Lulus
+  - `npm run check` — Lulus (13 file rapi, 0 warning/error)
+  - `cargo fmt --check` — Lulus
+  - `cargo clippy --all-targets` — Lulus
+  - `cargo test` — Lulus (3/3 test hijau)
+- **Pelajaran Penting:**
+  - Module internal di `src/` didaftarkan lewat `pub mod ...` (bukan ditambahkan ke `Cargo.toml`).
+  - Data terstruktur dari Rust ke Inertia React memakai `#[derive(Serialize)]` + `#[serde(rename_all = "camelCase")]` agar cocok dengan `interface Props` di TypeScript.
+  - `inertia::render("Dashboard", ...)` memetakan langsung ke `resources/js/pages/Dashboard.tsx`.
