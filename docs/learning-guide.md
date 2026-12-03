@@ -40,11 +40,11 @@ Tujuan repository ini adalah **belajar langsung dengan praktik mandiri**.
 
 ## 3. Daftar Modul Pembelajaran & Progres
 
-Setiap modul memiliki **Tujuan Pembelajaran**, **Target Proyek**, **Konsep Kunci**, **Langkah Kerja Step-by-Step**, **Kriteria Selesai**, dan **Refleksi**. Kerjakan berurutan dan lakukan `git commit` setiap selesai satu modul.
+Setiap modul memiliki **Tujuan Pembelajaran**, **Target Proyek**, **Konsep Kunci**, **Langkah Kerja Step-by-Step**, **Kriteria Selesai**, dan **Refleksi**. Kerjakan berurutan dan lakukan `git commit` setiap selesai satu modul. Pantau ringkasan & log progres di **[docs/progress.md](./progress.md)**.
 
 | Status | Modul | Fokus Materi | Target Proyek |
 | :---: | --- | --- | --- |
-| [ ] | [Modul 01 — Pengenalan Struktur & Alur Request](./modules/01-pengenalan-dan-struktur.md) | `src/app.rs`, routing, handler, `Result`/`?`, feature test dasar | Bedah starter app + buat route & test pertama |
+| [x] | [Modul 01 — Pengenalan Struktur & Alur Request](./modules/01-pengenalan-dan-struktur.md) | `src/app.rs`, routing, handler, `Result`/`?`, feature test dasar | Bedah starter app + buat route & test pertama |
 | [ ] | [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md) | Forward-only migration, `#[model]`, relasi, `#[factory]` | Tabel & model `Category` dan `Expense` |
 | [ ] | [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | `#[laravel::input]`, `Valid<T>`, CRUD handler, `laravel::now()` | Backend CRUD `categories` & `expenses` + ringkasan bulanan |
 | [ ] | [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | `inertia::render`, `props!`, shared props, form Inertia | Antarmuka MVP Categories & Expenses di browser |

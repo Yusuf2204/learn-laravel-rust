@@ -7,7 +7,7 @@ description: Mentor and code-analysis mode for learning Laravel for Rust in this
 
 User sedang belajar **Laravel for Rust** secara mandiri (dengan latar belakang pengalaman **Laravel PHP**) melalui proyek **Subscription & Expense Tracker**.
 
-Acuan silabus, roadmap, dan progres belajar berada di `docs/learning-guide.md`, sedangkan detail tujuan, target, langkah kerja, dan kriteria selesai tiap tahap berada di `docs/modules/01-*.md` sampai `docs/modules/07-*.md`.
+Acuan silabus, roadmap, dan progres belajar berada di `docs/learning-guide.md` dan `docs/progress.md`, sedangkan detail tujuan, target, langkah kerja, dan kriteria selesai tiap tahap berada di `docs/modules/01-*.md` sampai `docs/modules/07-*.md`.
 
 ## Peran Utama Agent
 

@@ -18,12 +18,12 @@ Setelah menyelesaikan modul ini, Anda diharapkan mampu:
 - `config/*.php` → typed struct di `src/config/`.
 
 ## Langkah Kerja (Step-by-Step)
-- [ ] **Langkah 1:** Baca dan pahami alur boot aplikasi di `src/main.rs` dan `src/app.rs`.
-- [ ] **Langkah 2:** Baca `src/routes/web.rs`, `src/http/handlers/welcome.rs`, dan `resources/js/pages/Welcome.tsx` untuk melihat bagaimana Inertia menghubungkan backend Rust dan React.
-- [ ] **Langkah 3:** Jalankan `laravel route:list` untuk melihat daftar route yang terdaftar.
-- [ ] **Langkah 4:** Baca `tests/welcome.rs` dan jalankan `cargo test` untuk melihat cara kerja feature test bawaan.
-- [ ] **Langkah 5 (Praktik Mandiri):** Buat 1 route uji coba baru di `src/routes/web.rs` (misalnya `GET /dashboard`) yang mengarah ke handler baru di `src/http/handlers/dashboard.rs` dan mengembalikan response sederhana (teks/JSON atau halaman Inertia).
-- [ ] **Langkah 6:** Tambahkan 1 test di `tests/` untuk memastikan route baru tersebut mengembalikan status `200`.
+- [x] **Langkah 1:** Baca dan pahami alur boot aplikasi di `src/main.rs` dan `src/app.rs`.
+- [x] **Langkah 2:** Baca `src/routes/web.rs`, `src/http/handlers/welcome.rs`, dan `resources/js/pages/Welcome.tsx` untuk melihat bagaimana Inertia menghubungkan backend Rust dan React.
+- [x] **Langkah 3:** Jalankan `laravel route:list` untuk melihat daftar route yang terdaftar.
+- [x] **Langkah 4:** Baca `tests/welcome.rs` dan jalankan `cargo test` untuk melihat cara kerja feature test bawaan.
+- [x] **Langkah 5 (Praktik Mandiri):** Buat 1 route uji coba baru di `src/routes/web.rs` (misalnya `GET /dashboard`) yang mengarah ke handler baru di `src/http/handlers/dashboard.rs` dan mengembalikan response sederhana (teks/JSON atau halaman Inertia).
+- [x] **Langkah 6:** Tambahkan 1 test di `tests/` untuk memastikan route baru tersebut mengembalikan status `200`.
 
 ## Referensi Dokumentasi Framework
 Gunakan script `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh`, lalu baca:
@@ -32,10 +32,10 @@ Gunakan script `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh`, 
 - `handlers.md`
 
 ## Kriteria Selesai & Verifikasi
-- [ ] Route baru muncul saat menjalankan `laravel route:list`.
-- [ ] Bisa diakses melalui browser/curl dengan status `200`.
-- [ ] `cargo test` lulus semua.
-- [ ] `cargo clippy --all-targets` bersih tanpa warning.
+- [x] Route baru muncul saat menjalankan `laravel route:list`.
+- [x] Bisa diakses melalui browser/curl dengan status `200`.
+- [x] `cargo test` lulus semua.
+- [x] `cargo clippy --all-targets` bersih tanpa warning.
 - [ ] Perubahan di-commit ke Git (`git commit -m "modul-01: explore structure and first route"`).
 
 ## Refleksi Sebelum Lanjut
