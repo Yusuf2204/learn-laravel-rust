@@ -4,16 +4,16 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 
 ## Ringkasan Progres
 
-- **Modul Selesai:** 2 / 7 (`29%`)
-- **Modul Aktif Berikutnya:** [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md)
-- **Terakhir Diperbarui:** 2026-12-03
+- **Modul Selesai:** 3 / 7 (`43%`)
+- **Modul Aktif Berikutnya:** [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md)
+- **Terakhir Diperbarui:** 2026-12-04
 
 | Modul | Status | Tanggal Selesai | Ringkasan Output |
 | --- | :---: | :---: | --- |
 | [Modul 01 — Pengenalan Struktur & Alur Request](./modules/01-pengenalan-dan-struktur.md) | ✅ Selesai | 2026-12-03 | Route `GET /dashboard`, handler `dashboard::show` + `DashboardSummary` (`serde`), halaman React `Dashboard.tsx`, dan test `tests/dashboard.rs` |
 | [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md) | ✅ Selesai | 2026-12-03 | Migration `categories` & `expenses`, model + relasi (`HasMany`/`BelongsTo`) + factory `Category` & `Expense`, dan test relasi `tests/model.rs` |
-| [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | 🔜 Berikutnya | — | CRUD `categories` & `expenses` dengan `Valid<T>` |
-| [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | ⬜ Belum | — | Halaman interaktif Categories & Expenses |
+| [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | ✅ Selesai | 2026-12-04 | Resource handler `categories` & `expenses` (`Valid<T>`, `create!`, `update!`, `delete`), ringkasan bulanan (`laravel::now()`), dan 9 feature test (`tests/categories.rs` & `tests/expenses.rs`) |
+| [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | 🔜 Berikutnya | — | Halaman interaktif Categories & Expenses |
 | [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | ⬜ Belum | — | Fitur `Subscription`, Rust `enum`, filter & pagination |
 | [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | ⬜ Belum | — | Login/Register/Logout & isolasi data via `#[policy]` |
 | [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | ⬜ Belum | — | Reminder jatuh tempo otomatis & export CSV |
@@ -58,3 +58,21 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
   - Di `laravel-rust`, relasi (`#[has_many]`, `#[belongs_to]`) adalah **field di dalam `struct` model**, dan model + factory disatukan dalam satu file.
   - Relasi tidak pernah lazy-load: harus dimuat eksplisit dengan `.with(...)`, lalu setelah di-load langsung bisa diakses (`loaded_expense.category.name`, `loaded_category.expenses.len()`).
   - Pada `#[laravel::test]`, parameter `_app: Application` diperlukan agar aplikasi & `.refresh_database()` aktif saat menguji database.
+
+### Modul 03 — Validasi Input & Resource Handler (✅ 2026-12-04)
+- **File yang dibuat/diubah:**
+  - `src/http/handlers/categories.rs`
+  - `src/http/handlers/expenses.rs`
+  - `src/http/handlers/mod.rs`
+  - `src/routes/web.rs`
+  - `tests/categories.rs`
+  - `tests/expenses.rs`
+- **Verifikasi:**
+  - `cargo fmt` — Lulus
+  - `cargo clippy --all-targets` — Lulus (0 warning)
+  - `cargo test` — Lulus (13/13 test hijau: `api`, `categories`, `dashboard`, `expenses`, `model`, `welcome`)
+- **Pelajaran Penting:**
+  - `#[laravel::input(fills = Model)]` menggabungkan validasi `FormRequest` + `$fillable` secara compile-time, dan wajib mendeklarasikan otorisasi (`#[validate(anyone)]` / `#[validate(authenticated)]`).
+  - `Valid<T>` selalu berada di argumen terakhir handler karena mengonsumsi request body.
+  - Operasi `async` di Rust tidak berjalan sebelum `.await` dipanggil (baik `app.post(...).await` maupun `app.assert_database_has(...).await`).
+  - `laravel::now()` digunakan untuk kalkulasi tanggal (seperti awal bulan berjalan) agar tetap deterministik saat time-travel di test.

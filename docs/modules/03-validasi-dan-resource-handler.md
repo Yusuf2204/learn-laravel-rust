@@ -19,12 +19,12 @@ Membangun alur backend CRUD lengkap untuk **Kategori** dan **Pengeluaran**:
 - **Route model binding:** Parameter seperti `expense: Expense` di handler otomatis mencari record dan mengembalikan `404` jika tidak ditemukan.
 
 ## Langkah Kerja (Step-by-Step)
-- [ ] **Langkah 1:** Rancang daftar endpoint untuk `categories` dan `expenses` di `src/routes/web.rs` (diskusikan dengan mentor jika perlu).
-- [ ] **Langkah 2:** Buat `src/http/handlers/categories.rs` (`index`, `store`, `destroy`) dengan struct input tervalidasi.
-- [ ] **Langkah 3:** Buat `src/http/handlers/expenses.rs` (`index`, `store`, `update`, `destroy`) dengan eager loading kategori (`.with(Expense::category)`).
-- [ ] **Langkah 4:** Hitung ringkasan total pengeluaran bulan berjalan di `expenses::index` (gunakan `laravel::now()`, bukan `SystemTime::now()`).
-- [ ] **Langkah 5:** Daftarkan handler baru di `src/http/handlers/mod.rs` dan route-nya di `src/routes/web.rs`.
-- [ ] **Langkah 6:** Tulis feature test di `tests/categories.rs` dan `tests/expenses.rs` yang mencakup:
+- [x] **Langkah 1:** Rancang daftar endpoint untuk `categories` dan `expenses` di `src/routes/web.rs` (diskusikan dengan mentor jika perlu).
+- [x] **Langkah 2:** Buat `src/http/handlers/categories.rs` (`index`, `store`, `destroy`) dengan struct input tervalidasi.
+- [x] **Langkah 3:** Buat `src/http/handlers/expenses.rs` (`index`, `store`, `update`, `destroy`) dengan eager loading kategori (`.with(Expense::category)`).
+- [x] **Langkah 4:** Hitung ringkasan total pengeluaran bulan berjalan di `expenses::index` (gunakan `laravel::now()`, bukan `SystemTime::now()`).
+- [x] **Langkah 5:** Daftarkan handler baru di `src/http/handlers/mod.rs` dan route-nya di `src/routes/web.rs`.
+- [x] **Langkah 6:** Tulis feature test di `tests/categories.rs` dan `tests/expenses.rs` yang mencakup:
   - Menampilkan daftar data (`GET`)
   - Membuat data valid (`POST`) dan gagal validasi (`422`)
   - Mengubah (`PATCH`/`PUT`) dan menghapus (`DELETE`) data
@@ -37,10 +37,10 @@ Baca dari folder docs `laravel-rust`:
 - `testing.md`
 
 ## Kriteria Selesai & Verifikasi
-- [ ] Semua route muncul rapi di `laravel route:list`.
-- [ ] Validasi menolak input kosong/tidak valid dengan error yang tepat.
-- [ ] `cargo test` lulus untuk seluruh test `categories` dan `expenses`.
-- [ ] `cargo clippy --all-targets` dan `cargo fmt --check` bersih.
+- [x] Semua route muncul rapi di `laravel route:list`.
+- [x] Validasi menolak input kosong/tidak valid dengan error yang tepat.
+- [x] `cargo test` lulus untuk seluruh test `categories` dan `expenses`.
+- [x] `cargo clippy --all-targets` dan `cargo fmt --check` bersih.
 - [ ] Commit progres ke Git.
 
 ## Refleksi Sebelum Lanjut
