@@ -18,13 +18,13 @@ Membangun antarmuka MVP **Subscription & Expense Tracker** yang bisa dipakai lan
 - Semua halaman berada di `resources/js/pages/` dengan ekstensi `.tsx`.
 
 ## Langkah Kerja (Step-by-Step)
-- [ ] **Langkah 1:** Pelajari `resources/js/app.tsx`, `resources/js/pages/Welcome.tsx`, dan `src/http/middleware/handle_inertia_requests.rs`.
-- [ ] **Langkah 2:** Buat komponen layout bersama (misalnya `resources/js/layouts/AppLayout.tsx`) dengan navigasi ke halaman Expenses dan Categories.
-- [ ] **Langkah 3:** Definisikan tipe TypeScript untuk `Category` dan `Expense` (misalnya di `resources/js/types/`).
-- [ ] **Langkah 4:** Buat halaman `resources/js/pages/Categories/Index.tsx` (daftar + form tambah + hapus) dan hubungkan dari `categories::index`.
-- [ ] **Langkah 5:** Buat halaman `resources/js/pages/Expenses/Index.tsx` (ringkasan total + daftar + form tambah/edit + hapus) dan hubungkan dari `expenses::index`.
-- [ ] **Langkah 6:** Tampilkan pesan error validasi dari backend di bawah field form yang sesuai, serta flash message sukses jika ada.
-- [ ] **Langkah 7:** Uji langsung di browser (`laravel dev`) dan pastikan semua alur CRUD berjalan mulus tanpa reload halaman penuh.
+- [x] **Langkah 1:** Pelajari `resources/js/app.tsx`, `resources/js/pages/Welcome.tsx`, dan `src/http/middleware/handle_inertia_requests.rs`.
+- [x] **Langkah 2:** Buat komponen layout bersama (misalnya `resources/js/layouts/AppLayout.tsx`) dengan navigasi ke halaman Expenses dan Categories.
+- [x] **Langkah 3:** Definisikan tipe TypeScript untuk `Category` dan `Expense` (misalnya di `resources/js/types/`).
+- [x] **Langkah 4:** Buat halaman `resources/js/pages/Categories/Index.tsx` (daftar + form tambah + hapus) dan hubungkan dari `categories::index`.
+- [x] **Langkah 5:** Buat halaman `resources/js/pages/Expenses/Index.tsx` (ringkasan total + daftar + form tambah/edit + hapus) dan hubungkan dari `expenses::index`.
+- [x] **Langkah 6:** Tampilkan pesan error validasi dari backend di bawah field form yang sesuai, serta flash message sukses jika ada.
+- [x] **Langkah 7:** Uji langsung di browser (`laravel dev`) dan pastikan semua alur CRUD berjalan mulus tanpa reload halaman penuh.
 
 ## Referensi Dokumentasi Framework
 Baca dari folder docs `laravel-rust` & skill proyek:
@@ -32,10 +32,10 @@ Baca dari folder docs `laravel-rust` & skill proyek:
 - `.agents/skills/inertia-frontend/SKILL.md`
 
 ## Kriteria Selesai & Verifikasi
-- [ ] Seluruh alur CRUD kategori dan pengeluaran berjalan mulus di browser.
-- [ ] `npm run types:check` lulus tanpa error TypeScript.
-- [ ] `npm run check` lulus lint/format frontend.
-- [ ] `cargo test` tetap lulus semua (termasuk assert komponen Inertia jika ditambahkan).
+- [x] Seluruh alur CRUD kategori dan pengeluaran berjalan mulus di browser.
+- [x] `npm run types:check` lulus tanpa error TypeScript.
+- [x] `npm run check` lulus lint/format frontend.
+- [x] `cargo test` tetap lulus semua (termasuk assert komponen Inertia jika ditambahkan).
 - [ ] Commit progres ke Git.
 
 ## Refleksi Sebelum Lanjut
