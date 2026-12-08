@@ -4,9 +4,9 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 
 ## Ringkasan Progres
 
-- **Modul Selesai:** 4 / 7 (`57%`)
-- **Modul Aktif Berikutnya:** [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md)
-- **Terakhir Diperbarui:** 2026-12-07
+- **Modul Selesai:** 5 / 7 (`71%`)
+- **Modul Aktif Berikutnya:** [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md)
+- **Terakhir Diperbarui:** 2026-12-08
 
 | Modul | Status | Tanggal Selesai | Ringkasan Output |
 | --- | :---: | :---: | --- |
@@ -14,8 +14,8 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 | [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md) | ✅ Selesai | 2026-12-03 | Migration `categories` & `expenses`, model + relasi (`HasMany`/`BelongsTo`) + factory `Category` & `Expense`, dan test relasi `tests/model.rs` |
 | [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | ✅ Selesai | 2026-12-04 | Resource handler `categories` & `expenses` (`Valid<T>`, `create!`, `update!`, `delete`), ringkasan bulanan (`laravel::now()`), dan 9 feature test (`tests/categories.rs` & `tests/expenses.rs`) |
 | [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | ✅ Selesai | 2026-12-07 | Tipe `models.ts`, `AppLayout.tsx`, halaman interaktif `Categories/Index.tsx` & `Expenses/Index.tsx` (CRUD + ringkasan bulanan), serta `Dashboard.tsx` terhubung ke layout |
-| [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | 🔜 Berikutnya | — | Fitur `Subscription`, Rust `enum`, filter & pagination |
-| [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | ⬜ Belum | — | Login/Register/Logout & isolasi data via `#[policy]` |
+| [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | ✅ Selesai | 2026-12-08 | Migration & model `Subscription` + 2 Rust enum (`BillingCycle`, `SubscriptionStatus`), handler `subscriptions` (`Query<T>`, `.paginate(10)`, estimasi biaya), 5 feature test, dan halaman `Subscriptions/Index.tsx` |
+| [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | 🔜 Berikutnya | — | Login/Register/Logout & isolasi data via `#[policy]` |
 | [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | ⬜ Belum | — | Reminder jatuh tempo otomatis & export CSV |
 
 ---
@@ -92,3 +92,26 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
   - Field `#[model]` Rust diserialisasi sebagai `snake_case` secara default, jadi interface TypeScript harus mencocokkan nama field yang dikirim backend.
   - Controlled input di React (`value={data.xxx}` + `onChange`) wajib terpasang agar state `useForm` sinkron saat tambah maupun edit data.
   - `transform(...)` pada `useForm` berguna untuk mengubah format `<input type="date">` (`YYYY-MM-DD`) menjadi ISO-8601 UTC (`YYYY-MM-DDT00:00:00Z`) sebelum dikirim ke field `Timestamp` di Rust.
+
+### Modul 05 — Subscriptions, Rust Enum & Typed Query/Filter (✅ 2026-12-08)
+- **File yang dibuat/diubah:**
+  - `database/migrations/2026_12_07_073359_create_subscriptions_table.rs`
+  - `src/models/subscription.rs`
+  - `src/models/mod.rs`
+  - `src/http/handlers/subscriptions.rs`
+  - `src/http/handlers/mod.rs`
+  - `src/routes/web.rs`
+  - `tests/subscription.rs`
+  - `resources/js/types/models.ts`
+  - `resources/js/layouts/AppLayout.tsx`
+  - `resources/js/pages/Subscriptions/Index.tsx`
+- **Verifikasi:**
+  - `laravel migrate` — Lulus (6 migrations)
+  - `cargo fmt` & `cargo clippy --all-targets` — Lulus (0 warning)
+  - `cargo test` — Lulus (18/18 test hijau)
+  - `npm run types:check` & `npm run check` — Lulus (18 file rapi, 0 error/warning)
+- **Pelajaran Penting:**
+  - Rust `enum` dengan `#[derive(Enum)]` + `#[serde(rename_all = "snake_case")]` bisa langsung menjadi kolom database & query filter yang 100% type-safe.
+  - `#[laravel::query]` + `Query<T>` membuat filter URL bersifat *lenient* (nilai query string tidak valid otomatis fallback ke `None`).
+  - `Paginator<T>` di Rust otomatis ter-serialisasi dengan field `data`, `current_page`, `last_page`, `prev_page_url`, `next_page_url`, dan `total`.
+  - Di React/JSX, penamaan komponen *case-sensitive* (`<Link>` dari Inertia ≠ `<link>` HTML void tag).

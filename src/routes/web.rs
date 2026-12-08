@@ -1,6 +1,6 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::{categories, dashboard, expenses, welcome};
+use crate::http::handlers::{categories, dashboard, expenses, subscriptions, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -16,6 +16,12 @@ pub fn routes(route: &mut Router) {
     route.post("/expenses", expenses::store);
     route.patch("/expenses/{expense}", expenses::update);
     route.delete("/expenses/{expense}", expenses::destroy);
+
+    // Subscription
+    route.get("/subscriptions", subscriptions::index);
+    route.post("/subscriptions", subscriptions::store);
+    route.patch("/subscriptions/{subscription}", subscriptions::update);
+    route.delete("/subscriptions/{subscription}", subscriptions::destroy);
 
     route.fallback(async || laravel::abort(404));
 }

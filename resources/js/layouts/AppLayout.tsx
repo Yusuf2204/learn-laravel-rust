@@ -31,6 +31,11 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                     Categories
                                 </Link>
                             </li>
+                            <li>
+                                <Link href="/subscriptions" className="hover:text-zinc-300">
+                                    Subscriptions
+                                </Link>
+                            </li>
                         </ul>
                     </div>
                 </nav>

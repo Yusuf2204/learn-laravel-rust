@@ -48,7 +48,7 @@ Setiap modul memiliki **Tujuan Pembelajaran**, **Target Proyek**, **Konsep Kunci
 | [x] | [Modul 02 — Database, Migration & Model](./modules/02-migration-dan-model.md) | Forward-only migration, `#[model]`, relasi, `#[factory]` | Tabel & model `Category` dan `Expense` |
 | [x] | [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | `#[laravel::input]`, `Valid<T>`, CRUD handler, `laravel::now()` | Backend CRUD `categories` & `expenses` + ringkasan bulanan |
 | [x] | [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | `inertia::render`, `props!`, shared props, form Inertia | Antarmuka MVP Categories & Expenses di browser |
-| [ ] | [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | Rust `enum` di model, `Query<T>`, pagination, eager loading | Fitur langganan + estimasi biaya + filter & pagination |
+| [x] | [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | Rust `enum` di model, `Query<T>`, pagination, eager loading | Fitur langganan + estimasi biaya + filter & pagination |
 | [ ] | [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | `Authenticated<User>`, Register/Login/Logout, `#[policy]` | Multi-user & isolasi data antar user |
 | [ ] | [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | Scheduled tasks, Queued jobs, Mailable, `queue::fake`/`mail::fake` | Reminder jatuh tempo otomatis & export CSV |
 
