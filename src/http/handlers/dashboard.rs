@@ -13,7 +13,7 @@ struct DashboardSummary {
 pub async fn show() -> Page {
     let summary = DashboardSummary {
         monthly_expenses: 1_250_000,
-        active_subscriptions: 3,
+        active_subscriptions: 7,
         upcoming_bills: 1,
     };
 
