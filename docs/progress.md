@@ -4,9 +4,9 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 
 ## Ringkasan Progres
 
-- **Modul Selesai:** 5 / 7 (`71%`)
-- **Modul Aktif Berikutnya:** [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md)
-- **Terakhir Diperbarui:** 2026-12-08
+- **Modul Selesai:** 6 / 7 (`86%`)
+- **Modul Aktif Berikutnya:** [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md)
+- **Terakhir Diperbarui:** 2026-12-21
 
 | Modul | Status | Tanggal Selesai | Ringkasan Output |
 | --- | :---: | :---: | --- |
@@ -15,8 +15,8 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 | [Modul 03 — Validasi Input & Resource Handler](./modules/03-validasi-dan-resource-handler.md) | ✅ Selesai | 2026-12-04 | Resource handler `categories` & `expenses` (`Valid<T>`, `create!`, `update!`, `delete`), ringkasan bulanan (`laravel::now()`), dan 9 feature test (`tests/categories.rs` & `tests/expenses.rs`) |
 | [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | ✅ Selesai | 2026-12-07 | Tipe `models.ts`, `AppLayout.tsx`, halaman interaktif `Categories/Index.tsx` & `Expenses/Index.tsx` (CRUD + ringkasan bulanan), serta `Dashboard.tsx` terhubung ke layout |
 | [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | ✅ Selesai | 2026-12-08 | Migration & model `Subscription` + 2 Rust enum (`BillingCycle`, `SubscriptionStatus`), handler `subscriptions` (`Query<T>`, `.paginate(10)`, estimasi biaya), 5 feature test, dan halaman `Subscriptions/Index.tsx` |
-| [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | 🔜 Berikutnya | — | Login/Register/Logout & isolasi data via `#[policy]` |
-| [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | ⬜ Belum | — | Reminder jatuh tempo otomatis & export CSV |
+| [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | ✅ Selesai | 2026-12-21 | Register/Login/Logout (`sessions`, `registrations`), `AuthLayout` & UI Auth, migration `user_id`, `#[policy]` pada 3 model, proteksi route `Authenticate`, isolasi data multi-user, dan 25 feature test hijau |
+| [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | 🔜 Berikutnya | — | Reminder jatuh tempo otomatis & export CSV |
 
 ---
 
@@ -115,3 +115,23 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
   - `#[laravel::query]` + `Query<T>` membuat filter URL bersifat *lenient* (nilai query string tidak valid otomatis fallback ke `None`).
   - `Paginator<T>` di Rust otomatis ter-serialisasi dengan field `data`, `current_page`, `last_page`, `prev_page_url`, `next_page_url`, dan `total`.
   - Di React/JSX, penamaan komponen *case-sensitive* (`<Link>` dari Inertia ≠ `<link>` HTML void tag).
+
+### Modul 06 — Autentikasi Session & Otorisasi (`#[policy]`) (✅ 2026-12-21)
+- **File yang dibuat/diubah:**
+  - `database/migrations/2026_12_21_090747_add_user_id_to_tracker_tables.rs`
+  - `src/http/handlers/sessions.rs`, `src/http/handlers/registrations.rs`
+  - `src/http/handlers/dashboard.rs`, `categories.rs`, `expenses.rs`, `subscriptions.rs`, `mod.rs`
+  - `src/http/middleware/handle_inertia_requests.rs`
+  - `src/models/category.rs`, `expense.rs`, `subscription.rs`, `mod.rs`
+  - `src/routes/web.rs`
+  - `resources/js/layouts/AuthLayout.tsx`, `AppLayout.tsx`, `resources/js/types/models.ts`
+  - `resources/js/pages/Auth/Login.tsx`, `Register.tsx`
+  - `tests/auth.rs`, `dashboard.rs`, `categories.rs`, `expenses.rs`, `subscription.rs`, `welcome.rs`
+- **Verifikasi:**
+  - `laravel migrate:fresh` — Lulus (7 migrations)
+  - `cargo fmt` & `cargo clippy --all-targets` — Lulus (0 warning)
+  - `cargo test` — Lulus (25/25 test hijau, termasuk auth & isolasi lintas user `403`)
+- **Pelajaran Penting:**
+  - Satu handler tidak boleh dipasang di dua route sekaligus jika dipakai oleh `redirect!(handler)` — gunakan `route.redirect("/", "/dashboard")` untuk alias root.
+  - `Authenticated(user): Authenticated<User>` mengekstrak user login secara otomatis, dan `user.authorize(Policy::ability, &record).await?` mengecek izin pada level compile-time.
+  - Di test Laravel for Rust, `.acting_as(&user)` dipanggil pada `TestRequest` (`app.get("/...").acting_as(&user).await`), bukan pada `Application`.

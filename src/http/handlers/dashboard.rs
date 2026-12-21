@@ -10,6 +10,7 @@ struct DashboardSummary {
     upcoming_bills: i64,
 }
 
+#[laravel::auth::page(home)]
 pub async fn show() -> Page {
     let summary = DashboardSummary {
         monthly_expenses: 1_250_000,
