@@ -1,10 +1,11 @@
+use laravel::auth::Authenticated;
 use laravel::inertia::{self, Page, props};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::time::civil::Date;
 use serde::Serialize;
 
-use crate::models::{BillingCycle, Category, Subscription, SubscriptionStatus};
+use crate::models::{BillingCycle, Category, Subscription, SubscriptionPolicy, SubscriptionStatus, User};
 
 #[laravel::query]
 #[derive(Serialize)]
@@ -14,7 +15,7 @@ pub struct SubscriptionFilters {
 }
 
 #[laravel::input(fills = Subscription)]
-#[validate(anyone)]
+#[validate(authenticated)]
 pub struct StoreSubscription {
     #[validate(exists(Category::id))]
     pub category_id: i64,
@@ -29,8 +30,13 @@ pub struct StoreSubscription {
     pub notes: Option<String>,
 }
 
-pub async fn index(Query(filters): Query<SubscriptionFilters>) -> laravel::Result<Page> {
-    let mut query = Subscription::query().with(Subscription::category);
+pub async fn index(
+    Authenticated(user): Authenticated<User>,
+    Query(filters): Query<SubscriptionFilters>,
+) -> laravel::Result<Page> {
+    let mut query = Subscription::query()
+        .filter(Subscription::user_id.eq(user.id))
+        .with(Subscription::category);
 
     if let Some(status) = filters.status {
         query = query.filter(Subscription::status.eq(status));
@@ -45,9 +51,14 @@ pub async fn index(Query(filters): Query<SubscriptionFilters>) -> laravel::Resul
         .paginate(10)
         .await?;
 
-    let categories = Category::query().order_by(Category::name.asc()).get().await?;
+    let categories = Category::query()
+        .filter(Category::user_id.eq(user.id))
+        .order_by(Category::name.asc())
+        .get()
+        .await?;
 
     let active_subscriptions = Subscription::query()
+        .filter(Subscription::user_id.eq(user.id))
         .filter(Subscription::status.eq(SubscriptionStatus::Active))
         .get()
         .await?;
@@ -67,22 +78,35 @@ pub async fn index(Query(filters): Query<SubscriptionFilters>) -> laravel::Resul
     ))
 }
 
-pub async fn store(Valid(form): Valid<StoreSubscription>) -> laravel::Result<Redirect> {
-    create!(Subscription { ..form }).await?;
+pub async fn store(
+    Authenticated(user): Authenticated<User>,
+    Valid(form): Valid<StoreSubscription>,
+) -> laravel::Result<Redirect> {
+    create!(Subscription {
+        user_id: user.id,
+        ..form
+    })
+    .await?;
 
     Ok(redirect!(index))
 }
 
 pub async fn update(
+    Authenticated(user): Authenticated<User>,
     mut subscription: Subscription,
     Valid(form): Valid<StoreSubscription>,
 ) -> laravel::Result<Redirect> {
+    user.authorize(SubscriptionPolicy::update, &subscription).await?;
     update!(subscription { ..form }).await?;
 
     Ok(redirect!(index))
 }
 
-pub async fn destroy(subscription: Subscription) -> laravel::Result<Redirect> {
+pub async fn destroy(
+    Authenticated(user): Authenticated<User>,
+    subscription: Subscription,
+) -> laravel::Result<Redirect> {
+    user.authorize(SubscriptionPolicy::delete, &subscription).await?;
     subscription.delete().await?;
 
     Ok(redirect!(index))

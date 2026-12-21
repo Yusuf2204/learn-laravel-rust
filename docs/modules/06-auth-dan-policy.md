@@ -22,13 +22,13 @@ Mengubah aplikasi menjadi **multi-user yang aman**:
 - **Migration tambahan:** Karena migration bersifat *forward-only*, tambahkan kolom `user_id` lewat migration baru (bukan mengubah migration lama jika sudah pernah disebar).
 
 ## Langkah Kerja (Step-by-Step)
-- [ ] **Langkah 1:** Pelajari konfigurasi auth yang sudah ada di `src/app.rs` (`auth.session::<model::Users<User>>()`), `src/models/user.rs`, dan docs `authentication.md`.
-- [ ] **Langkah 2:** Buat handler dan halaman Inertia untuk Register, Login, dan Logout (mengikuti pola resource-oriented, misal `sessions.rs` & `registrations.rs`).
-- [ ] **Langkah 3:** Bagikan data user yang login (aman tanpa field sensitif) di `src/http/middleware/handle_inertia_requests.rs` dan tampilkan nama user + tombol logout di `AppLayout.tsx`.
-- [ ] **Langkah 4:** Buat migration baru untuk menambahkan `user_id` pada tabel `categories`, `expenses`, dan `subscriptions`, lalu perbarui model & factory-nya.
-- [ ] **Langkah 5:** Tambahkan `#[policy]` pada `Category`, `Expense`, dan `Subscription`, lalu ganti `#[validate(anyone)]` pada struct input menjadi `#[validate(authenticated)]` atau custom `authorize` hook.
-- [ ] **Langkah 6:** Scope semua query `index` ke `user.id` dan proteksi route aplikasi dengan middleware auth.
-- [ ] **Langkah 7:** Tulis feature test di `tests/auth.rs` serta perbarui test `categories`, `expenses`, dan `subscriptions` untuk memastikan:
+- [x] **Langkah 1:** Pelajari konfigurasi auth yang sudah ada di `src/app.rs` (`auth.session::<model::Users<User>>()`), `src/models/user.rs`, dan docs `authentication.md`.
+- [x] **Langkah 2:** Buat handler dan halaman Inertia untuk Register, Login, dan Logout (mengikuti pola resource-oriented, misal `sessions.rs` & `registrations.rs`).
+- [x] **Langkah 3:** Bagikan data user yang login (aman tanpa field sensitif) di `src/http/middleware/handle_inertia_requests.rs` dan tampilkan nama user + tombol logout di `AppLayout.tsx`.
+- [x] **Langkah 4:** Buat migration baru untuk menambahkan `user_id` pada tabel `categories`, `expenses`, dan `subscriptions`, lalu perbarui model & factory-nya.
+- [x] **Langkah 5:** Tambahkan `#[policy]` pada `Category`, `Expense`, dan `Subscription`, lalu ganti `#[validate(anyone)]` pada struct input menjadi `#[validate(authenticated)]` atau custom `authorize` hook.
+- [x] **Langkah 6:** Scope semua query `index` ke `user.id` dan proteksi route aplikasi dengan middleware auth.
+- [x] **Langkah 7:** Tulis feature test di `tests/auth.rs` serta perbarui test `categories`, `expenses`, dan `subscriptions` untuk memastikan:
   - Guest diarahkan ke halaman login.
   - User A tidak bisa mengakses/mengubah/menghapus data milik User B.
 
@@ -39,10 +39,10 @@ Baca dari folder docs `laravel-rust` & skill proyek:
 - `.agents/skills/auth-and-authorization/SKILL.md`
 
 ## Kriteria Selesai & Verifikasi
-- [ ] Alur Register, Login, dan Logout berjalan normal di browser.
-- [ ] Guest tidak bisa mengakses halaman data pengeluaran/langganan.
-- [ ] User A terisolasi sepenuhnya dari data User B.
-- [ ] `cargo test`, `cargo clippy --all-targets`, dan `npm run types:check` lulus semua.
+- [x] Alur Register, Login, dan Logout berjalan normal di browser.
+- [x] Guest tidak bisa mengakses halaman data pengeluaran/langganan.
+- [x] User A terisolasi sepenuhnya dari data User B.
+- [x] `cargo test`, `cargo clippy --all-targets`, dan `npm run types:check` lulus semua.
 - [ ] Commit progres ke Git.
 
 ## Refleksi Sebelum Lanjut
