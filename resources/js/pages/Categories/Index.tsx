@@ -8,6 +8,8 @@ interface Props {
     categories: Category[];
 }
 
+const PRESET_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+
 export default function CategoriesIndex({ categories }: Props) {
     const { data, setData, post, processing, reset, errors } = useForm({
         name: '',
@@ -63,15 +65,34 @@ export default function CategoriesIndex({ categories }: Props) {
                         </div>
 
                         <div>
-                            <label className="mt-1 h-10 w-full cursor-pointer rounded-lg border border-zinc-300 p-1">
-                                Warna
-                            </label>
-                            <input
-                                type="color"
-                                value={data.color}
-                                onChange={(e) => setData('color', e.target.value)}
-                                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm"
-                            />
+                            <label className="block text-sm font-medium text-zinc-700">Warna</label>
+                            <div className="mt-1 flex h-[38px] items-center justify-between gap-2 rounded-lg border border-zinc-300 bg-white px-2.5">
+                                <label className="flex cursor-pointer items-center gap-2">
+                                    <input
+                                        type="color"
+                                        value={data.color}
+                                        onChange={(e) => setData('color', e.target.value)}
+                                        className="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0"
+                                    />
+                                    <span className="font-mono text-xs text-zinc-600 uppercase">{data.color}</span>
+                                </label>
+                                <div className="flex items-center gap-1.5">
+                                    {PRESET_COLORS.map((hex) => (
+                                        <button
+                                            key={hex}
+                                            type="button"
+                                            aria-label={`Pilih warna ${hex}`}
+                                            onClick={() => setData('color', hex)}
+                                            className={`h-4 w-4 cursor-pointer rounded-full transition ${
+                                                data.color.toLowerCase() === hex
+                                                    ? 'ring-2 ring-zinc-900 ring-offset-1'
+                                                    : 'opacity-80 hover:opacity-100'
+                                            }`}
+                                            style={{ backgroundColor: hex }}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
                             {errors.color && <p className="mt-1 text-xs text-red-600">{errors.color}</p>}
                         </div>
 

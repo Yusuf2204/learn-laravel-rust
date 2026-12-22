@@ -1,34 +1,37 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Learn Laravel for Rust — Subscription & Expense Tracker
 
-## About Laravel
+Repository catatan belajar pribadi untuk mempelajari **Laravel for Rust** melalui pembangunan proyek nyata **Subscription & Expense Tracker** dari nol hingga selesai.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Tujuan Pembelajaran
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+- Memetakan konsep dan kebiasaan kerja dari **Laravel PHP** ke pola idiomatik **Laravel for Rust**.
+- Membiasakan diri dengan konsep inti Rust di dalam aplikasi web full-stack (`Result`/`?`, `async`/`await`, typed queries, `serde`, ownership, dan macro).
+- Membangun aplikasi full-stack yang teruji (feature test & direct job test) menggunakan pendekatan kurikulum bertahap per modul.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Proyek
 
-## Learning Laravel
+- **Dashboard Ringkasan** — Menampilkan total pengeluaran bulan berjalan, jumlah & estimasi biaya bulanan langganan aktif, 5 pengeluaran terbaru, serta tagihan langganan yang jatuh tempo dalam 7 hari ke depan.
+- **Categories** — Manajemen kategori pengeluaran dengan slug unik dan pilihan warna.
+- **Expenses** — Pencatatan pengeluaran (CRUD), ringkasan total bulan berjalan, dan **Export CSV** di background lewat Queued Job.
+- **Subscriptions** — Manajemen langganan bulanan/tahunan menggunakan Rust `enum` (`BillingCycle`, `SubscriptionStatus`), kalkulasi estimasi biaya bulanan/tahunan, filter query string yang *lenient* (`Query<T>`), dan pagination.
+- **Autentikasi & Otorisasi Multi-User** — Register, Login, Logout berbasis session guard, proteksi route (`Authenticate`), dan isolasi data antar user menggunakan `#[policy]`.
+- **Otomasi Background** — Scheduled task harian untuk mencari langganan yang jatuh tempo dalam 3 hari ke depan dan mengirim email pengingat (`Mailable`) melalui Queued Job.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+## Stack Utama
 
-## Code of Conduct
+- **Backend:** Laravel for Rust (`laravel-rust`), PostgreSQL
+- **Frontend:** Inertia v3, React, TypeScript, Tailwind CSS v4
+- **Testing:** `#[laravel::test]` (29 test meliputi HTTP feature test, isolasi policy, `queue::fake`, `mail::fake`, dan `storage::fake`)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Dokumentasi & Catatan Belajar
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- [Silabus & Aturan Belajar](./docs/learning-guide.md)
+- [Log Progres Modul (7 / 7 Selesai)](./docs/progress.md)
+- Modul Pembelajaran:
+  1. [Modul 01 — Pengenalan Struktur & Alur Request](./docs/modules/01-pengenalan-dan-struktur.md)
+  2. [Modul 02 — Database, Forward-Only Migration & Model](./docs/modules/02-migration-dan-model.md)
+  3. [Modul 03 — Validasi Input & Resource Handler CRUD](./docs/modules/03-validasi-dan-resource-handler.md)
+  4. [Modul 04 — Frontend Inertia v3 + React + TypeScript](./docs/modules/04-inertia-react-ui.md)
+  5. [Modul 05 — Subscriptions, Rust Enum & Typed Query/Filter](./docs/modules/05-subscriptions-enum-dan-query.md)
+  6. [Modul 06 — Autentikasi Session & Otorisasi (`#[policy]`)](./docs/modules/06-auth-dan-policy.md)
+  7. [Modul 07 — Background Work: Scheduler, Queued Job & Mail](./docs/modules/07-scheduler-queue-dan-mail.md)

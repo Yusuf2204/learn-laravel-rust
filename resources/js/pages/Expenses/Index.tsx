@@ -73,9 +73,17 @@ export default function ExpensesIndex({ expenses, categories, monthlyTotal }: Pr
         <AppLayout title="Expenses">
             <div className="space-y-8">
                 {/* 1. Kartu Ringkasan Total Bulan Ini */}
-                <section className="rounded-xl border border-zinc-200 bg-white p-6">
+                <section className="rounded-xl border border-zinc-200 bg-white p-6 flex items-center justify-between">
                     <p className="text-sm text-zinc-500">Total Pengeluaran Bulan Ini</p>
                     <p className="mt-1 text-3xl font-semibold text-zinc-900">{formatRupiah(monthlyTotal)}</p>
+
+                    <button
+                        type="button"
+                        onClick={() => router.post('/expenses/exports')}
+                        className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+                    >
+                        Export CSV
+                    </button>
                 </section>
 
                 {/* 2. Form Tambah / Edit Pengeluaran */}

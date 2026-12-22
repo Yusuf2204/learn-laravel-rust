@@ -50,7 +50,7 @@ Setiap modul memiliki **Tujuan Pembelajaran**, **Target Proyek**, **Konsep Kunci
 | [x] | [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | `inertia::render`, `props!`, shared props, form Inertia | Antarmuka MVP Categories & Expenses di browser |
 | [x] | [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | Rust `enum` di model, `Query<T>`, pagination, eager loading | Fitur langganan + estimasi biaya + filter & pagination |
 | [x] | [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | `Authenticated<User>`, Register/Login/Logout, `#[policy]` | Multi-user & isolasi data antar user |
-| [ ] | [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | Scheduled tasks, Queued jobs, Mailable, `queue::fake`/`mail::fake` | Reminder jatuh tempo otomatis & export CSV |
+| [x] | [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | Scheduled tasks, Queued jobs, Mailable, `queue::fake`/`mail::fake` | Reminder jatuh tempo otomatis & export CSV |
 
 ---
 
