@@ -20,13 +20,13 @@ Menambahkan otomasi latar belakang yang nyata pada **Subscription & Expense Trac
 - **Time-travel testing:** Karena sejak awal kita selalu menggunakan `laravel::now()`, di test kita bisa memakai `app.travel(...)` untuk menyimulasikan tanggal jatuh tempo!
 
 ## Langkah Kerja (Step-by-Step)
-- [ ] **Langkah 1:** Buat Mailable pengingat tagihan di `src/mail/` (berisi nama langganan, nominal, dan tanggal jatuh tempo).
-- [ ] **Langkah 2:** Buat Queued Job `SendRenewalReminder` di `src/jobs/` yang menerima ID langganan, memuat data langganan + user, dan mengirim email.
-- [ ] **Langkah 3:** Buat fungsi/action atau job pencari langganan yang akan jatuh tempo dalam 3 hari ke depan (hindari pengiriman duplikat pada hari yang sama jika perlu).
-- [ ] **Langkah 4:** Daftarkan tugas harian tersebut pada scheduler di `src/console/mod.rs`.
-- [ ] **Langkah 5:** Buat Queued Job `ExportExpensesCsv` di `src/jobs/` dan sub-resource handler `src/http/handlers/expense_exports.rs` (`store`) untuk memicu export dari tombol di UI.
-- [ ] **Langkah 6:** Uji jalannya job secara nyata lewat worker di `laravel dev` (perhatikan log `[queue]` dan output `MAIL_MAILER=log`).
-- [ ] **Langkah 7:** Tulis test langsung & feature test menggunakan `queue::fake()`, `mail::fake()`, dan `app.travel(...)`.
+- [x] **Langkah 1:** Buat Mailable pengingat tagihan di `src/mail/` (berisi nama langganan, nominal, dan tanggal jatuh tempo).
+- [x] **Langkah 2:** Buat Queued Job `SendRenewalReminder` di `src/jobs/` yang menerima ID langganan, memuat data langganan + user, dan mengirim email.
+- [x] **Langkah 3:** Buat fungsi/action atau job pencari langganan yang akan jatuh tempo dalam 3 hari ke depan (hindari pengiriman duplikat pada hari yang sama jika perlu).
+- [x] **Langkah 4:** Daftarkan tugas harian tersebut pada scheduler di `src/console/mod.rs`.
+- [x] **Langkah 5:** Buat Queued Job `ExportExpensesCsv` di `src/jobs/` dan sub-resource handler `src/http/handlers/expense_exports.rs` (`store`) untuk memicu export dari tombol di UI.
+- [x] **Langkah 6:** Uji jalannya job secara nyata lewat worker di `laravel dev` (perhatikan log `[queue]` dan output `MAIL_MAILER=log`).
+- [x] **Langkah 7:** Tulis test langsung & feature test menggunakan `queue::fake()`, `mail::fake()`, dan `app.travel(...)`.
 
 ## Referensi Dokumentasi Framework
 Baca dari folder docs `laravel-rust` & skill proyek:
@@ -38,9 +38,9 @@ Baca dari folder docs `laravel-rust` & skill proyek:
 - `.agents/skills/testing-laravel-rust-apps/SKILL.md`
 
 ## Kriteria Selesai & Verifikasi
-- [ ] Job pengingat dan export CSV dapat diproses oleh `queue:work` tanpa error.
-- [ ] Test memverifikasi job ter-dispatch (`queue::fake`) dan email terkirim (`mail::fake`) hanya untuk langganan yang benar-benar akan jatuh tempo dalam 3 hari.
-- [ ] `cargo test`, `cargo clippy --all-targets`, dan `npm run types:check` lulus semua.
+- [x] Job pengingat dan export CSV dapat diproses oleh `queue:work` tanpa error.
+- [x] Test memverifikasi job ter-dispatch (`queue::fake`) dan email terkirim (`mail::fake`) hanya untuk langganan yang benar-benar akan jatuh tempo dalam 3 hari.
+- [x] `cargo test`, `cargo clippy --all-targets`, dan `npm run types:check` lulus semua.
 - [ ] Commit progres ke Git.
 
 ## Refleksi Akhir Proyek

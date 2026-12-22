@@ -5,6 +5,8 @@ use laravel::prelude::*;
 use crate::http::handlers::{dashboard, registrations, sessions};
 // core handlers
 use crate::http::handlers::{categories, expenses, subscriptions};
+// export
+use crate::http::handlers::expense_exports;
 
 pub fn routes(route: &mut Router) {
     // auth and dashboard
@@ -37,6 +39,9 @@ pub fn routes(route: &mut Router) {
         route.post("/subscriptions", subscriptions::store);
         route.patch("/subscriptions/{subscription}", subscriptions::update);
         route.delete("/subscriptions/{subscription}", subscriptions::destroy);
+
+        // Export
+        route.post("/expenses/exports", expense_exports::store);
     });
 
     route.fallback(async || laravel::abort(404));

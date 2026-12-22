@@ -4,9 +4,9 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 
 ## Ringkasan Progres
 
-- **Modul Selesai:** 6 / 7 (`86%`)
-- **Modul Aktif Berikutnya:** [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md)
-- **Terakhir Diperbarui:** 2026-12-21
+- **Modul Selesai:** 7 / 7 (`100%`) 🎉
+- **Status Proyek:** Selesai penuh — siap dipakai atau dikembangkan ke proyek latihan berikutnya!
+- **Terakhir Diperbarui:** 2026-12-22
 
 | Modul | Status | Tanggal Selesai | Ringkasan Output |
 | --- | :---: | :---: | --- |
@@ -16,7 +16,7 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
 | [Modul 04 — Frontend Inertia v3 + React + TS](./modules/04-inertia-react-ui.md) | ✅ Selesai | 2026-12-07 | Tipe `models.ts`, `AppLayout.tsx`, halaman interaktif `Categories/Index.tsx` & `Expenses/Index.tsx` (CRUD + ringkasan bulanan), serta `Dashboard.tsx` terhubung ke layout |
 | [Modul 05 — Subscriptions, Enum & Query/Filter](./modules/05-subscriptions-enum-dan-query.md) | ✅ Selesai | 2026-12-08 | Migration & model `Subscription` + 2 Rust enum (`BillingCycle`, `SubscriptionStatus`), handler `subscriptions` (`Query<T>`, `.paginate(10)`, estimasi biaya), 5 feature test, dan halaman `Subscriptions/Index.tsx` |
 | [Modul 06 — Autentikasi Session & Policy](./modules/06-auth-dan-policy.md) | ✅ Selesai | 2026-12-21 | Register/Login/Logout (`sessions`, `registrations`), `AuthLayout` & UI Auth, migration `user_id`, `#[policy]` pada 3 model, proteksi route `Authenticate`, isolasi data multi-user, dan 25 feature test hijau |
-| [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | 🔜 Berikutnya | — | Reminder jatuh tempo otomatis & export CSV |
+| [Modul 07 — Scheduler, Queue & Mail](./modules/07-scheduler-queue-dan-mail.md) | ✅ Selesai | 2026-12-22 | Mailable `RenewalReminder` + template, job `SendRenewalReminder` & `ExportExpensesCsv`, scheduler harian di `src/console/mod.rs`, sub-resource `expense_exports`, tombol Export CSV, dan 29/29 test hijau |
 
 ---
 
@@ -135,3 +135,22 @@ Dokumen ini memantau progres pengerjaan setiap modul, hasil verifikasi, dan cata
   - Satu handler tidak boleh dipasang di dua route sekaligus jika dipakai oleh `redirect!(handler)` — gunakan `route.redirect("/", "/dashboard")` untuk alias root.
   - `Authenticated(user): Authenticated<User>` mengekstrak user login secara otomatis, dan `user.authorize(Policy::ability, &record).await?` mengecek izin pada level compile-time.
   - Di test Laravel for Rust, `.acting_as(&user)` dipanggil pada `TestRequest` (`app.get("/...").acting_as(&user).await`), bukan pada `Application`.
+
+### Modul 07 — Background Work: Scheduler, Queued Job & Mail (✅ 2026-12-22)
+- **File yang dibuat/diubah:**
+  - `resources/views/mail/renewal-reminder.html`
+  - `src/mail.rs`
+  - `src/jobs/send_renewal_reminder.rs`, `src/jobs/export_expenses_csv.rs`, `src/jobs/mod.rs`
+  - `src/console/mod.rs`, `src/lib.rs`
+  - `src/http/handlers/expense_exports.rs`, `src/http/handlers/mod.rs`, `src/routes/web.rs`
+  - `resources/js/pages/Expenses/Index.tsx`
+  - `tests/reminders.rs`, `tests/expense_exports.rs`
+- **Verifikasi:**
+  - `cargo fmt --check` & `cargo clippy --all-targets` — Lulus (0 warning)
+  - `cargo test` — Lulus (29/29 test hijau)
+  - `npm run types:check` & `npm run check` — Lulus (22 file rapi, 0 error/warning)
+- **Pelajaran Penting:**
+  - `#[job]`, `#[schedule::tasks]`, dan `#[derive(Mailable)]` hanya ter-discover otomatis pada module yang didaftarkan di `src/lib.rs`.
+  - Aksi non-CRUD seperti export dibentuk sebagai sub-resource handler (`expense_exports::store`).
+  - Closure `.state(move |s, _| ...)` memerlukan `move` agar variabel dari scope luar (`today`) ikut terbawa dengan aman.
+  - `queue::fake()`, `mail::fake()`, dan `storage::fake("local")?` memungkinkan pengujian background work dan file storage secara cepat dan terisolasi.
